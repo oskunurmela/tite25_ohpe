@@ -1,4 +1,5 @@
 # 'pip install PySide6' tarvitaan 
+import winsound
 import sys
 import random
 from PySide6.QtWidgets import QApplication, QGraphicsView, QGraphicsScene, QMenu
@@ -70,6 +71,13 @@ class SnakeGame(QGraphicsView):
         if new_head == self.food:
             self.food = self.spawn_food()
             self.score += 1
+            
+            # Set frequency to 2500 Hertz
+            frequency = 1000
+            # Set duration to 1000 milliseconds (1 second)
+            duration = 200
+            # Make beep sound
+            winsound.Beep(frequency, duration)
 
         
         self.snake.pop()
@@ -114,6 +122,13 @@ class SnakeGame(QGraphicsView):
         text_width = game_over_text.boundingRect().width()
         text_x = (self.width() - text_width) / 2
         game_over_text.setPos(text_x, GRID_HEIGHT * CELL_SIZE / 2)
+
+        # Set frequency to 2500 Hertz
+        frequency = 1000
+        # Set duration to 1000 milliseconds (1 second)
+        duration = 1000
+        # Make beep sound
+        winsound.Beep(frequency, duration)
 
     def start_game(self):
         self.direction = Qt.Key_Right
