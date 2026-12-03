@@ -62,6 +62,7 @@ class SnakeGame(QGraphicsView):
          # board limits
         if new_head in self.snake or not (0 <= new_head[0] < GRID_WIDTH) or not (0 <= new_head[1] < GRID_HEIGHT):
             self.timer.stop()
+            self.end_game()
             return
     
         self.snake.insert(0, new_head)
@@ -107,10 +108,13 @@ class SnakeGame(QGraphicsView):
                 return x, y
 
 
+    def end_game(self):
+        # Game over text
+        game_over_text = self.scene().addText("Game Over", QFont("Arial", 24))
+        text_width = game_over_text.boundingRect().width()
+        text_x = (self.width() - text_width) / 2
+        game_over_text.setPos(text_x, GRID_HEIGHT * CELL_SIZE / 2)
 
-
-    
-        
     def start_game(self):
         self.direction = Qt.Key_Right
         self.snake = [(5, 5), (5, 6), (5, 7)]
@@ -129,4 +133,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
