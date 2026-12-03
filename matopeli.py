@@ -71,7 +71,7 @@ class SnakeGame(QGraphicsView):
         if new_head == self.food:
             self.food = self.spawn_food()
             self.score += 1
-            
+
             # Set frequency to 2500 Hertz
             frequency = 1000
             # Set duration to 1000 milliseconds (1 second)
@@ -98,12 +98,12 @@ class SnakeGame(QGraphicsView):
 
 
         fx, fy = self.food
-        self.scene().addRect(fx * CELL_SIZE, fy * CELL_SIZE, CELL_SIZE, CELL_SIZE, QPen(Qt.black), QBrush(Qt.black))
+        self.scene().addRect(fx * CELL_SIZE, fy * CELL_SIZE, CELL_SIZE, CELL_SIZE, QPen(Qt.red), QBrush(Qt.red))
 
     
         for segment in self.snake:
             x, y = segment
-            self.scene().addRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE, QPen(Qt.black), QBrush(Qt.black))
+            self.scene().addRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE, QPen(Qt.blue), QBrush(Qt.blue))
 
         self.scene().addText(f"Score: {self.score}", QFont("Arial", 12)) 
 
